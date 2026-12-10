@@ -1,0 +1,131 @@
+{
+    "name": "fang",
+    "displayName": "Fang - Vyper Language Support",
+    "description": "Comprehensive language support for Vyper smart contracts. Features syntax highlighting, code decorations, hover documentation, Language Server Protocol (LSP) integration, and code snippets to enhance your Vyper development experience.",
+    "license": "MIT",
+    "version": "0.2.1",
+    "keywords": [
+        "vyper",
+        "ethereum",
+        "blockchain",
+        "smart-contracts",
+        "solidity-alternative",
+        "language-server",
+        "lsp",
+        "syntax-highlighting",
+        "code-completion",
+        "vyperlang"
+    ],
+    "publisher": "enochakinbode",
+    "icon": "images/icon.png",
+    "galleryBanner": {
+        "color": "#130E14",
+        "theme": "dark"
+    },
+    "engines": {
+        "vscode": "^1.87.0"
+    },
+    "categories": [
+        "Programming Languages",
+        "Snippets"
+    ],
+    "homepage": "https://github.com/enochakinbode/fang#readme",
+    "bugs": {
+        "url": "https://github.com/enochakinbode/fang/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/enochakinbode/fang.git"
+    },
+    "main": "./src/extension.js",
+    "contributes": {
+        "languages": [
+            {
+                "id": "vyper",
+                "aliases": [
+                    "Vyper",
+                    "vyper",
+                    "vy"
+                ],
+                "extensions": [
+                    ".vy",
+                    ".vyi"
+                ],
+                "configuration": "./language-configuration.json",
+                "icon": {
+                    "light": "images/icon_small_with_border.png",
+                    "dark": "images/icon_small_with_border.png"
+                }
+            }
+        ],
+        "grammars": [
+            {
+                "language": "vyper",
+                "scopeName": "source.vyper",
+                "path": "./syntaxes/vyper.tmLanguage.json"
+            }
+        ],
+        "snippets": [
+            {
+                "language": "vyper",
+                "path": "./snippets/vyper.json"
+            }
+        ],
+        "configuration": {
+            "type": "object",
+            "title": "Vyper (Ethereum)",
+            "properties": {
+                "vyper.lsp.serverCommand": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Command to start the Vyper language server. Leave empty to let Fang prepare and run its managed vyper-lsp server."
+                },
+                "vyper.lsp.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enable/disable the language server"
+                },
+                "vyper.theme.highlightSecurityDecorators": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Highlight security decorators (@reentrant, @external, @deploy, @payable) in red to draw attention"
+                }
+            }
+        },
+        "themes": [
+            {
+                "label": "Pythonic Vyper",
+                "uiTheme": "vs-dark",
+                "path": "./themes/pythonic-vyper-color-theme.json"
+            },
+            {
+                "label": "Fang Vyper",
+                "uiTheme": "vs-dark",
+                "path": "./themes/vyper-color-theme.json"
+            }
+        ],
+        "commands": [
+            {
+                "command": "vyper.restartLspServer",
+                "title": "Restart Vyper LSP Server",
+                "category": "Vyper"
+            },
+            {
+                "command": "vyper.clearManagedLspServer",
+                "title": "Clear Managed Vyper LSP Server",
+                "category": "Vyper"
+            }
+        ]
+    },
+    "scripts": {
+        "test": "node --test test/*.test.js",
+        "combineSnippets": "cat snippets/*.json | jq -s 'reduce .[] as $item ({}; .[\".source.vyper\"] += $item[\".source.vyper\"])' > snippets/vyper.json",
+        "generateGrammar": "rm -f syntaxes/vyper.tmLanguage.json && uv run scripts/generate_vyper_grammar.py > syntaxes/vyper.tmLanguage.json",
+        "vscode:uninstall": "node ./src/lifecycle/uninstall.js",
+        "vscode:prepublish": "bun install",
+        "package": "npx @vscode/vsce package"
+    },
+    "dependencies": {
+        "vscode-languageclient": "^9.0.0"
+    }
+}

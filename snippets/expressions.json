@@ -1,0 +1,56 @@
+{
+    ".source.vyper": {
+        "assert not empty address": {
+            "prefix": [
+                "assert_not_empty",
+                "not_empty_addr",
+                "notnull"
+            ],
+            "body": "assert ${1:addr} != empty(address)",
+            "description": "Assert address is not zero address"
+        },
+        "assert address is empty": {
+            "prefix": [
+                "assert_empty",
+                "is_empty_addr",
+                "isnull"
+            ],
+            "body": "assert ${1:addr} == empty(address)",
+            "description": "Assert address is zero address"
+        },
+        "assert array bounds": {
+            "prefix": [
+                "assert_bounds",
+                "bounds_check",
+                "in_bounds"
+            ],
+            "body": "assert ${1:index} < len(${2:array})",
+            "description": "Assert index is within array bounds"
+        },
+        "assert sufficient balance": {
+            "prefix": [
+                "assert_balance",
+                "has_balance",
+                "sufficient_balance"
+            ],
+            "body": "assert ${1:account}.balance >= ${2:amount}",
+            "description": "Assert account has sufficient balance"
+        },
+        "assert sender balance": {
+            "prefix": [
+                "assert_sender_balance",
+                "sender_has_balance"
+            ],
+            "body": "assert msg.sender.balance >= ${1:amount}",
+            "description": "Assert msg.sender has sufficient balance"
+        },
+        "assert contract balance": {
+            "prefix": [
+                "assert_self_balance",
+                "contract_balance"
+            ],
+            "body": "assert self.balance >= ${1:amount}",
+            "description": "Assert contract has sufficient balance"
+        }
+    }
+}

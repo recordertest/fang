@@ -1,0 +1,153 @@
+{
+    "$schema": "vscode://schemas/color-theme",
+    "name": "Fang Vyper",
+    "tokenColors": [
+        {
+            "scope": [
+                "comment.line.number-sign.vyper"
+            ],
+            "settings": {
+                "foreground": "#8B949E",
+                "fontStyle": "italic"
+            }
+        },
+        {
+            "scope": [
+                "string.quoted.double.vyper",
+                "string.quoted.single.vyper"
+            ],
+            "settings": {
+                "foreground": "#f9e2af"
+            }
+        },
+        {
+            "scope": [
+                "constant.character.escape.vyper"
+            ],
+            "settings": {
+                "foreground": "#fab387"
+            }
+        },
+        {
+            "scope": [
+                "constant.numeric.decimal.vyper",
+                "constant.numeric.hex.vyper"
+            ],
+            "settings": {
+                "foreground": "#E5E7EB"
+            }
+        },
+        {
+            "scope": [
+                "keyword.control.vyper"
+            ],
+            "settings": {
+                "foreground": "#FF7B72"
+            }
+        },
+        {
+            "scope": [
+                "keyword.environment.vyper"
+            ],
+            "settings": {
+                "foreground": "#FFA657"
+            }
+        },
+        {
+            "scope": [
+                "keyword.environment.self.vyper"
+            ],
+            "settings": {
+                "foreground": "#79C0FF"
+            }
+        },
+        {
+            "scope": [
+                "support.type.reference.vyper"
+            ],
+            "settings": {
+                "foreground": "#47B0FA"
+            }
+        },
+        {
+            "scope": [
+                "support.type.basetype.vyper"
+            ],
+            "settings": {
+                "foreground": "#47B0FA"
+            }
+        },
+        {
+            "scope": [
+                "storage.type.modifier.security.vyper"
+            ],
+            "settings": {
+                "foreground": "#F9E2AF"
+            }
+        },
+        {
+            "scope": [
+                "storage.type.modifier.decorator.vyper"
+            ],
+            "settings": {
+                "foreground": "#F9E2AF"
+            }
+        },
+        {
+            "scope": [
+                "storage.type.modifier.keyword.vyper"
+            ],
+            "settings": {
+                "foreground": "#FF7B72"
+            }
+        },
+        {
+            "scope": [
+                "storage.type.definition.vyper"
+            ],
+            "settings": {
+                "foreground": "#FF7B72"
+            }
+        },
+        {
+            "scope": [
+                "storage.type.function.vyper"
+            ],
+            "settings": {
+                "foreground": "#FF7B72"
+            }
+        },
+        {
+            "scope": [
+                "support.function.builtin.vyper"
+            ],
+            "settings": {
+                "foreground": "#FFD34C"
+            }
+        },
+        {
+            "scope": [
+                "support.function.builtin.lowlevel.vyper"
+            ],
+            "settings": {
+                "foreground": "#fb0b0b"
+            }
+        },
+        {
+            "scope": [
+                "keyword.operator.vyper"
+            ],
+            "settings": {
+                "foreground": "#79C0FF"
+            }
+        },
+        {
+            "scope": [
+                "source.vyper"
+            ],
+            "settings": {
+                "foreground": "#E5E7EB"
+            }
+        }
+    ]
+}

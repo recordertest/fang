@@ -1,0 +1,109 @@
+{
+    ".source.vyper": {
+        "struct declaration": {
+            "prefix": "struct",
+            "body": "struct ${1:name}:\n\t${2:name}: ${3:type}$0\n\t$0\n"
+        },
+        "flag declaration": {
+            "prefix": [
+                "flag",
+                "enum",
+                "enumflag"
+            ],
+            "body": "flag ${1:State}:\n\t${2:OPEN}\n\t${3:CLOSE}$0",
+            "description": "Define a Vyper flag (bitflag-style enum)"
+        },
+        "event declaration": {
+            "prefix": "event",
+            "body": "event ${1:name}:\n\t${2:name}: ${3:type}\n\t${4:name}: ${5:type}"
+        },
+        "interface declaration": {
+            "prefix": "interface",
+            "body": "interface ${1:name}:\n\tdef ${2:name}() -> ${3:type}: nonpayable"
+        },
+        "constructor declaration": {
+            "prefix": [
+                "@deploy",
+                "__init__",
+                "constructor",
+                "init"
+            ],
+            "body": "@deploy\ndef __init__(${2:_name}: ${3:type}):\n\t$0\n"
+        },
+        "default function declaration": {
+            "prefix": [
+                "fallback",
+                "__default__",
+                "default"
+            ],
+            "body": "@external\ndef __default__(${2:_name}: ${3:type}):\n\t$0\n"
+        },
+        "function declaration": {
+            "prefix": [
+                "@internal",
+                "def",
+                "func"
+            ],
+            "body": "def ${1:name}(${2:_name}: ${3:type}):\n\t$0\n"
+        },
+        "external function declaration": {
+            "prefix": [
+                "@external",
+                "external",
+                "extfunc"
+            ],
+            "body": "@external\ndef ${1:name}(${2:_name}: ${3:type}):\n\t$0\n"
+        },
+        "payable function declaration": {
+            "prefix": [
+                "@payable",
+                "payable",
+                "funcpay"
+            ],
+            "body": "@payable\n@external\ndef ${1:name}(${2:_name}: ${3:type}):\n\t$0\n"
+        },
+        "external nonreentrant function declaration": {
+            "prefix": [
+                "@nonreentrant",
+                "nonreentrant",
+                "funcnonreentrant"
+            ],
+            "body": "@nonreentrant\n@external\ndef ${2:name}(${3:_name}: ${4:type}):\n\t$0\n"
+        },
+        "variable declaration": {
+            "prefix": "vardec",
+            "body": "${1:name}: ${2:type}"
+        },
+        "public variable declaration": {
+            "prefix": "pubvardec",
+            "body": "${1:name}: public(${2:type})"
+        },
+        "constant variable declaration": {
+            "prefix": "constdec",
+            "body": "${1:NAME}: constant(${2:type}) = ${3:defaultValue}"
+        },
+        "immutable variable  declaration": {
+            "prefix": "immdec",
+            "body": "${1:name}: immutable(${2:type})"
+        },
+        "transient variable  declaration": {
+            "prefix": "transientdec",
+            "body": "${1:name}: transient(${2:type})"
+        },
+        "interface implementation impl": {
+            "prefix": "implements",
+            "body": "implements: ${1:InterfaceName}",
+            "description": "Declare contract conformance to an interface"
+        },
+        "module initializes statement": {
+            "prefix": "initializes",
+            "body": "initializes: ${1:module_alias}",
+            "description": "Declare a module dependency that must be initialized"
+        },
+        "module uses statement": {
+            "prefix": "uses",
+            "body": "uses: ${1:module_alias}",
+            "description": "Use another module's state without initializing it here"
+        }
+    }
+}
